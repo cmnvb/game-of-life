@@ -1,43 +1,34 @@
 #include "gameOfLife.h"
-#include <iostream>
 #include <unordered_map>
+#include <fstream>
+#include <iostream>
+#include <string>
 
-GameOfLife::GameOfLife(const std::vector<int64_t> &posNumbers)
+void GameOfLife::insertCell(const Cell &cell)
 {
-	for (size_t i = 0; i < posNumbers.size(); i += 2)
-	{
-		currentGeneration.insert(Cell(posNumbers[i], posNumbers[i + 1]));
-	}
+	currentGeneration.insert(cell);
 }
 
 void GameOfLife::printToConsole()
 {
-	std::cout << "Game!" << std::endl;
-	std::vector<std::vector<int>> board(10, std::vector<int>(10, 0));
-
+	std::cout << "#Life 1.06" << std::endl;
 	for (auto &cell : currentGeneration)
 	{
-		if (cell.x < 0 || cell.x > 10)
-		{
-			continue;
-		}
-		if (cell.y < 0 || cell.y > 10)
-		{
-			continue;
-		}
-		board[cell.x][cell.y] = 1;
-	}
-
-	for (int x = 0; x < 10; x++)
-	{
-		for (int y = 0; y < 10; y++)
-		{
-			std::cout << (board[x][y] == 0 ? '-' : 'o');
-		}
-		std::cout << std::endl;
+		std::cout << cell.x << " " << cell.y << std::endl;
 	}
 
 	std::cout << std::endl;
+}
+
+void GameOfLife::printToFile(std::string fileName)
+{
+	std::ofstream result(fileName);
+	result << "#Life 1.06";
+	for (auto &cell : currentGeneration)
+	{
+		result << std::endl
+			   << cell.x << " " << cell.y;
+	}
 }
 
 void GameOfLife::advanceGeneration()
@@ -75,8 +66,6 @@ void GameOfLife::advanceGeneration()
 			nextGeneration.insert(cell);
 		}
 	}
-
-	std::cout << currentGeneration.size() << " " << potentialCells.size() << std::endl;
 
 	currentGeneration = std::move(nextGeneration);
 	nextGeneration.clear();

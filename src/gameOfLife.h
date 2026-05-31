@@ -1,6 +1,7 @@
 #include <cstdint>
 #include <unordered_set>
 #include <unordered_map>
+#include <string>
 
 constexpr int64_t MAX = std::numeric_limits<int64_t>::max();
 constexpr int64_t MIN = std::numeric_limits<int64_t>::min();
@@ -37,16 +38,15 @@ using NeighbourMap = std::unordered_map<Cell, int, CellHash, CellEqual>;
 
 class GameOfLife
 {
-public:
-	GameOfLife(const std::vector<int64_t> &posNumbers);
-
 private:
 	CellSet currentGeneration;
 	CellSet nextGeneration;
 	NeighbourMap potentialCells;
 
 public:
+	void insertCell(const Cell &cell);
 	void printToConsole();
+	void printToFile(std::string fileName);
 	void advanceGeneration();
 
 private:
