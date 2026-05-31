@@ -5,7 +5,7 @@
 			"expression" : "D:/Users/Patrick/Documents/Git/game-of-life/src/*.cpp",
 			"paths" : 
 			[
-				"D:/Users/Patrick/Documents/Git/game-of-life/src/lib.cpp"
+				"D:/Users/Patrick/Documents/Git/game-of-life/src/gameOfLife.cpp"
 			],
 			"recurse" : true
 		},
@@ -13,7 +13,7 @@
 			"expression" : "D:/Users/Patrick/Documents/Git/game-of-life/src/*.h",
 			"paths" : 
 			[
-				"D:/Users/Patrick/Documents/Git/game-of-life/src/lib.h"
+				"D:/Users/Patrick/Documents/Git/game-of-life/src/gameOfLife.h"
 			],
 			"recurse" : true
 		}
