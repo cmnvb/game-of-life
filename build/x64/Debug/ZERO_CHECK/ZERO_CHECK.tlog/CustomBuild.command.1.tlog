@@ -1,0 +1,10 @@
+^D:\USERS\PATRICK\DOCUMENTS\GIT\GAME-OF-LIFE\BUILD\CMAKEFILES\EC4E1E2040E22CE6F0D5AEC5C513FADB\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SD:/Users/Patrick/Documents/Git/game-of-life -BD:/Users/Patrick/Documents/Git/game-of-life/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file D:/Users/Patrick/Documents/Git/game-of-life/build/game-of-life.slnx
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
